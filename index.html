@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prémio Carlos Fiolhais — Guião de Desafios 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --border: #e4e2db;
+    --border-light: #eeece6;
+    --text: #1a1916;
+    --muted: #6b6860;
+    --faint: #a09e98;
+
+    --green-bg: #eaf3de; --green-mid: #639922; --green-dark: #3b6d11; --green-border: #c0dd97;
+    --blue-bg: #e6f1fb; --blue-mid: #378add; --blue-dark: #185fa5; --blue-border: #b5d4f4;
+    --purple-bg: #eeedfe; --purple-mid: #7f77dd; --purple-dark: #534ab7; --purple-border: #cecbf6;
+    --coral-bg: #faece7; --coral-mid: #d85a30; --coral-dark: #993c1d; --coral-border: #f5c4b3;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+    --radius-pill: 20px;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 0.5rem;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* Tabs */
+  .tab-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .tab-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { border-color: #c0bdb5; color: var(--text); }
+  .tab-btn.active { background: var(--text); color: var(--white); border-color: var(--text); }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Section label */
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 1.75rem 0 0.75rem;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.625rem;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .card-body {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .card-body ul {
+    padding-left: 1.25rem;
+    margin-top: 0.3rem;
+  }
+  .card-body li { margin-bottom: 0.25rem; }
+  .card-body strong { color: var(--text); font-weight: 500; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border-light);
+    margin: 1.75rem 0 0;
+  }
+
+  /* Criteria rows */
+  .criteria-table { width: 100%; border-collapse: collapse; }
+  .criteria-table td { padding: 9px 0; vertical-align: middle; }
+  .criteria-table tr { border-bottom: 1px solid var(--border-light); }
+  .criteria-table tr:last-child { border-bottom: none; }
+  .col-name { font-size: 13.5px; font-weight: 500; color: var(--text); width: 200px; }
+  .col-desc { font-size: 12.5px; color: var(--muted); padding: 0 1rem; line-height: 1.45; }
+  .col-bar { width: 120px; padding-right: 8px; }
+  .bar-track { height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; }
+  .col-pct { font-size: 14px; font-weight: 600; color: var(--text); width: 40px; text-align: right; font-variant-numeric: tabular-nums; font-family: 'DM Mono', monospace; }
+
+  /* Week badge */
+  .week-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 1rem;
+    border: 1px solid;
+  }
+
+  /* Metric grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 0.75rem;
+  }
+  .metric-card {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+  }
+  .metric-label {
+    font-size: 11px;
+    color: var(--faint);
+    margin-bottom: 4px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .metric-val {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* Prizes */
+  .prize-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .prize-row:last-child { border-bottom: none; }
+  .prize-icon {
+    font-size: 17px;
+    width: 26px;
+    flex-shrink: 0;
+    line-height: 1.5;
+  }
+  .prize-content {}
+  .prize-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .prize-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Print / responsive */
+  @media (max-width: 600px) {
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .col-desc { display: none; }
+    body { font-size: 14px; }
+  }
+
+  @media print {
+    body { background: white; padding: 1rem; }
+    .tab-bar { display: none; }
+    .panel { display: block !important; page-break-inside: avoid; }
+    .panel + .panel { margin-top: 3rem; border-top: 2px solid var(--border); padding-top: 2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-eyebrow">Centro de Inovação Carlos Fiolhais</div>
+    <h1>Guião de Desafios — Prémio Carlos Fiolhais</h1>
+    <div class="header-sub">4 desafios semanais · Modelo de participação e critérios de avaliação</div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('template', this)">Guião comum</button>
+    <button class="tab-btn" onclick="switchTab('c1', this)">Desafio 1 — Impressão 3D</button>
+    <button class="tab-btn" onclick="switchTab('c2', this)">Desafio 2 — Vibe Coding</button>
+    <button class="tab-btn" onclick="switchTab('c3', this)">Desafio 3 — Companhia Digital</button>
+    <button class="tab-btn" onclick="switchTab('c4', this)">Desafio 4 — GIF 3D</button>
+  </div>
+
+  <!-- GUIÃO COMUM -->
+  <div id="panel-template" class="panel active">
+
+    <p class="section-label">Estrutura do desafio — modelo comum</p>
+
+    <div class="card">
+      <div class="card-title">Apresentação do desafio</div>
+      <div class="card-body">Cada desafio é publicado numa semana diferente e está em aberto durante 7 dias. Apresenta um tema central, o contexto de impacto, e o que se espera que os participantes criem ou apresentem.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Quem pode participar</div>
+      <div class="card-body">
+        <ul>
+          <li>Jovens dos 12 aos 18 anos, individualmente ou em grupo (máximo 3 elementos)</li>
+          <li>Participantes de qualquer escola ou programa do CICF ou comunidade parceira</li>
+          <li>Cada participante/grupo pode submeter uma entrada por desafio</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">O que entregar</div>
+      <div class="card-body">
+        <ul>
+          <li><strong>Ficheiro(s) do projeto</strong> — o artefacto criado (ficheiro 3D, código, vídeo, GIF, etc.)</li>
+          <li><strong>Descrição curta</strong> — 100 a 200 palavras a explicar o projeto e o processo</li>
+          <li><strong>Registo de processo</strong> — pelo menos 2 fotos ou capturas de ecrã mostrando o trabalho em curso</li>
+          <li><strong>Formulário de submissão</strong> — preenchido até à data limite</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Calendário tipo</div>
+      <div class="card-body">
+        <ul>
+          <li><strong>Dia 1 (segunda-feira)</strong> — lançamento público do desafio</li>
+          <li><strong>Dia 4 (quinta-feira)</strong> — sessão opcional de apoio e dúvidas no CICF</li>
+          <li><strong>Dia 7 (domingo)</strong> — encerramento das submissões às 23h59</li>
+          <li><strong>Semana seguinte</strong> — avaliação pelo júri e publicação de menções</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <p class="section-label">Critérios de avaliação — comuns a todos os desafios</p>
+
+    <div class="card">
+      <div class="card-body" style="margin-bottom: 0.75rem;">Os pesos específicos de cada critério variam conforme o desafio (ver separadores), mas os cinco eixos de avaliação são sempre os mesmos:</div>
+      <table class="criteria-table">
+        <tr>
+          <td class="col-name">20% - Resolução técnica</td>
+          <td class="col-desc">Qualidade de execução, uso correto das ferramentas e competências técnicas demonstradas</td>
+          <td class="col-bar"></td>
+          <td class="col-pct"></td>
+        </tr>
+        <tr>
+          <td class="col-name">20% Criatividade e originalidade</td>
+          <td class="col-desc">Abordagem inesperada, solução própria, distanciamento do óbvio</td>
+          <td class="col-bar"></td>
+          <td class="col-pct"></td>
+        </tr>
+        <tr>
+          <td class="col-name">25% - Inovação, impacto e relevância</td>
+          <td class="col-desc">Resposta à intenção do desafio; utilidade ou significado do resultado</td>
+          <td class="col-bar"></td>
+          <td class="col-pct"></td>
+        </tr>
+        <tr>
+          <td class="col-name">15% - Apresentação e comunicação</td>
+          <td class="col-desc">Clareza da descrição, qualidade dos registos, capacidade de comunicar o projeto</td>
+          <td class="col-bar"></td>
+          <td class="col-pct"></td>
+        </tr>
+        <tr>
+          <td class="col-name">20% - Processo</td>
+          <td class="col-desc">Evidência de tentativas, revisões, aprendizagem ao longo do caminho</td>
+          <td class="col-bar"></td>
+          <td class="col-pct"></td>
+        </tr>
+      </table>
+    </div>
+
+    
+    <div class="divider"></div>
+    <p class="section-label">Disposições gerais</p>
+
+    <div class="card">
+      <div class="card-body">
+        <ul>
+          <li>Os projetos submetidos passam a fazer parte do portefólio público do CICF (com crédito aos autores)</li>
+          <li>Trabalhos gerados totalmente por IA sem intervenção ou adaptação do participante não serão considerados</li>
+          <li>Plágio ou submissões de terceiros implicam desqualificação imediata</li>
+          <li>O júri é composto por elementos da equipa do CICF e convidados externos; a decisão é final</li>
+          <li>Em caso de dúvida, contactar a equipa do CICF antes do encerramento das submissões</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DESAFIO 1 -->
+  <div id="panel-c1" class="panel">
+    <div class="week-badge" style="background:var(--green-bg);color:var(--green-dark);border-color:var(--green-border);">
+      Semana 1 · Impressão 3D
+    </div>
+
+    <div class="card">
+      <div class="card-title">Enunciado</div>
+      <div class="card-body">O Centro de Inovação Carlos Fiolhais convida alunos, professores e toda a comunidade escolar a participar no 3D Challege, um desafio de criação e inovação através da modeslação e impressão 3D.Cria e imprime em 3D um objeto que resolva um problema real da tua comunidade local — escola, bairro, família ou CICF. O objeto tem de ser funcional ou ter uma utilidade concreta, e deves conseguir explicar o impacto que pretende ter.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Entregáveis específicos</div>
+      <div class="card-body">
+        <ul>
+          <li>Ficheiro STL ou 3MF do modelo 3D, com upload na plataforma MakerWorld, com as dimensões máximas de 15x15x15cm, apenas 1 cor</li>
+          <li>Fotografia/Render 3d do objeto impresso</li>
+          <li>Descrição do problema que resolve e de quem beneficia (até 200 palavras)</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="section-label">Ponderação dos critérios</p>
+    <div class="card">
+      <table class="criteria-table">
+        <tr>
+          <td class="col-name">Impacto e relevância</td>
+          <td class="col-desc">Clareza do problema endereçado; quem beneficia e como</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--green-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Resolução técnica</td>
+          <td class="col-desc">Qualidade do modelo, parametrização, rigor de impressão</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--green-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Criatividade e originalidade</td>
+          <td class="col-desc">Solução própria, não cópia de modelos existentes, fundamentada com exemplos</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--green-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Apresentação e comunicação</td>
+          <td class="col-desc">Clareza na descrição; fundamento com desenhos e imagens de referência</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--green-mid);"></div></div></td>
+          <td class="col-pct">15%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Processo e iteração</td>
+          <td class="col-desc">Evidência de versões, erros e melhorias</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--green-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-label">Critério principal</div><div class="metric-val">Impacto comunitário</div></div>
+      <div class="metric-card"><div class="metric-label">Ferramentas aceites</div><div class="metric-val">Ficheiro STL no MakerWorld</div></div>
+      <div class="metric-card"><div class="metric-label">Duração estimada</div><div class="metric-val">4–7 horas</div></div>
+    </div>
+  </div>
+
+  <!-- DESAFIO 2 -->
+  <div id="panel-c2" class="panel">
+    <div class="week-badge" style="background:var(--blue-bg);color:var(--blue-dark);border-color:var(--blue-border);">
+      Semana 2 · Vibe Coding
+    </div>
+
+    <div class="card">
+      <div class="card-title">Enunciado</div>
+      <div class="card-body">Cria um jogo que corra diretamente no browser, usando código (HTML/CSS/JavaScript, p5.js, Scratch, ou similar). O jogo tem de ser jogável por outra pessoa sem instalações. Podes usar ferramentas de IA como apoio à codificação, mas o design, a mecânica e as decisões criativas têm de ser tuas.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Entregáveis específicos</div>
+      <div class="card-body">
+        <ul>
+          <li>Link para o jogo online (itch.io, Scratch, GitHub Pages, etc.) ou ficheiro .zip</li>
+          <li>Captura de ecrã do jogo em funcionamento</li>
+          <li>Descrição das mecânicas e de como jogar, e lista de prompts que deram origem ao jogo (ficheiro .txt)</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="section-label">Ponderação dos critérios</p>
+    <div class="card">
+      <table class="criteria-table">
+        <tr>
+          <td class="col-name">Resolução técnica</td>
+          <td class="col-desc">Código funcional, jogabilidade estável, qualidade da implementação</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--blue-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Criatividade e originalidade</td>
+          <td class="col-desc">Conceito de jogo próprio, mecânicas inventivas, universo visual</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--blue-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Impacto e relevância</td>
+          <td class="col-desc">Diversão, acessibilidade, valor da experiência para o jogador</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--blue-mid);"></div></div></td>
+          <td class="col-pct">25%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Apresentação e comunicação</td>
+          <td class="col-desc">Instruções claras, registo da experiência de jogo</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--blue-mid);"></div></div></td>
+          <td class="col-pct">15%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Processo</td>
+          <td class="col-desc">Versões, testes com outros utilizadores, melhorias incorporadas. Sequência de prompts usada</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--blue-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-label">Critério principal</div><div class="metric-val">Jogabilidade Divertida</div></div>
+      <div class="metric-card"><div class="metric-label">Ferramentas aceites</div><div class="metric-val">HTML/JS, Scratch, p5.js</div></div>
+      <div class="metric-card"><div class="metric-label">Duração estimada</div><div class="metric-val">5–10 horas</div></div>
+    </div>
+  </div>
+
+  <!-- DESAFIO 3 -->
+  <div id="panel-c3" class="panel">
+    <div class="week-badge" style="background:var(--purple-bg);color:var(--purple-dark);border-color:var(--purple-border);">
+      Semana 3 · Robótica micro:bit
+    </div>
+
+    <div class="card">
+      <div class="card-title">Enunciado</div>
+      <div class="card-body">Cria um <em>digital companion</em> usando o micro:bit — um objeto, personagem ou dispositivo que responde ao seu ambiente e cria uma relação com quem o usa. Pode reagir a movimento, temperatura, som, botões ou luz. O resultado deve ter identidade própria e fazer algo com sentido.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Entregáveis específicos</div>
+      <div class="card-body">
+        <ul>
+          <li>Código MakeCode (ficheiro .hex ou link do projeto)</li>
+          <li>Vídeo curto (máx. 60 segundos) do companion em funcionamento</li>
+          <li>Descrição da identidade do companion e das suas interações</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="section-label">Ponderação dos critérios</p>
+    <div class="card">
+      <table class="criteria-table">
+        <tr>
+          <td class="col-name">Resolução técnica</td>
+          <td class="col-desc">Código correto, uso de sensores/atuadores, estabilidade</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--purple-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Criatividade e originalidade</td>
+          <td class="col-desc">Identidade do companion, conceito próprio, interações inventivas</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--purple-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Impacto e relevância</td>
+          <td class="col-desc">Sentido e utilidade da relação criada com o utilizador</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--purple-mid);"></div></div></td>
+          <td class="col-pct">25%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Apresentação e comunicação</td>
+          <td class="col-desc">Qualidade do vídeo, clareza da descrição do companion</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--purple-mid);"></div></div></td>
+          <td class="col-pct">15%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Processo e iteração</td>
+          <td class="col-desc">Registos de testes e ajustes ao comportamento</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--purple-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-label">Critério principal</div><div class="metric-val">Interação e identidade</div></div>
+      <div class="metric-card"><div class="metric-label">Ferramentas aceites</div><div class="metric-val">MakeCode, Python</div></div>
+      <div class="metric-card"><div class="metric-label">Duração estimada</div><div class="metric-val">3–6 horas</div></div>
+    </div>
+  </div>
+
+  <!-- DESAFIO 4 -->
+  <div id="panel-c4" class="panel">
+    <div class="week-badge" style="background:var(--coral-bg);color:var(--coral-dark);border-color:var(--coral-border);">
+      Semana 4 · GIF animado 3D
+    </div>
+
+    <div class="card">
+      <div class="card-title">Enunciado</div>
+      <div class="card-body">Cria um GIF animado a partir de um objeto 3D modelado por ti. A animação pode mostrar o objeto a rodar, a transformar-se, a interagir com algo — é com a tua visão artística e técnica. O resultado final é uma imagem animada (GIF ou vídeo loop) que funciona sozinha como pequena obra visual.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Entregáveis específicos</div>
+      <div class="card-body">
+        <ul>
+          <li>Ficheiro GIF loop da animação</li>
+          <li>Ficheiro do modelo 3D original </li>
+          <li>Descrição da intenção criativa e ferramentas usadas</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="section-label">Ponderação dos critérios</p>
+    <div class="card">
+      <table class="criteria-table">
+        <tr>
+          <td class="col-name">Criatividade e originalidade</td>
+          <td class="col-desc">Conceito visual próprio, narrativa da animação, estilo</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--coral-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Resolução técnica</td>
+          <td class="col-desc">Qualidade do modelo 3D, fluidez da animação, rigor técnico</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--coral-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Apresentação e comunicação</td>
+          <td class="col-desc">Qualidade visual final, contexto criativo explicado</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--coral-mid);"></div></div></td>
+          <td class="col-pct">15%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Impacto e relevância</td>
+          <td class="col-desc">Intenção comunicativa, o que a animação transmite</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--coral-mid);"></div></div></td>
+          <td class="col-pct">25%</td>
+        </tr>
+        <tr>
+          <td class="col-name">Processo e iteração</td>
+          <td class="col-desc">Rascunhos, versões intermédias, evolução do trabalho</td>
+          <td class="col-bar"><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--coral-mid);"></div></div></td>
+          <td class="col-pct">20%</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-label">Critério principal</div><div class="metric-val">Visão artística</div></div>
+      <div class="metric-card"><div class="metric-label">Ferramentas aceites</div><div class="metric-val">Pixel3D</div></div>
+      <div class="metric-card"><div class="metric-label">Duração estimada</div><div class="metric-val">3–5 horas</div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
